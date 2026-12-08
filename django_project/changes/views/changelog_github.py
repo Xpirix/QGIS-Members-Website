@@ -21,10 +21,8 @@ from changes.models.entry import Entry
 from changes.models.version import Version
 from changes.utils.github_pull_request import parse_funded_by
 
-try:
-    from core.settings.secret import GIT_TOKEN
-except ImportError:
-    GIT_TOKEN = ''
+GIT_TOKEN = settings.GIT_TOKEN
+if not GIT_TOKEN:
     warnings.warn(
         "Be careful, the GIT_TOKEN is not set. Using the GitHub API will "
         "fail.")
