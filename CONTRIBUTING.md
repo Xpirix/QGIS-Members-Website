@@ -147,6 +147,7 @@ The package also publishes `manageProgram`, `uwsgiProgram`, `wsgiModule`, `setti
 - The sponsor cloud view saves its image to `/home/web/media/images/sponsors/` instead of `MEDIA_ROOT`. Outside Docker that page fails until the view reads `MEDIA_ROOT`.
 - Two packages come from nixpkgs at a different version than Docker installs. Pillow is 12.2, where `REQUIREMENTS.txt` asks for 13.0. Unidecode is 1.4, where Docker holds it at 0.4, because nixpkgs patches awesome-slugify to accept it.
 - The Nix environment leaves out pinax-templates, because no installed app loads it.
+- The dj-stripe fork's models are ahead of its own migrations, so `makemigrations` always wants to add one to djstripe. The flake check only looks at `base` and `changes` until the fork ships that migration.
 - The flake check runs the tests with `core.settings.prod_docker`. The old Docker job used `core.settings.test_docker`.
 
 ![-----------------------------------------------------](./img/green-gradient.png)

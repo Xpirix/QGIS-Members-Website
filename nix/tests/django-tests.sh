@@ -49,8 +49,10 @@ chmod -R u+w "${TMPDIR}/django_project"
 cd "${TMPDIR}/django_project"
 export PYTHONPATH="${PWD}"
 
+# Only the project's apps. The dj-stripe fork ships models ahead of its own
+# migrations, and that belongs in the fork.
 echo "== makemigrations --check =="
-python manage.py makemigrations --check --dry-run
+python manage.py makemigrations --check --dry-run base changes
 
 echo "== migrate =="
 python manage.py migrate --noinput
