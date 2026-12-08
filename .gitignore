@@ -135,3 +135,8 @@ django_project/webpack-stats.json
 
 .vscode
 .vscode-extensions
+# Nix
+.direnv
+.state
+result
+result-*
