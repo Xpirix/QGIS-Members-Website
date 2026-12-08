@@ -27,7 +27,7 @@ buildNpmPackage {
   };
 
   # Update with: nix run nixpkgs#prefetch-npm-deps -- django_project/package-lock.json
-  npmDepsHash = lib.fakeHash;
+  npmDepsHash = "sha256-Ea7EIQ4v7dZIp+QOSoWtQD6zACw/cLq5IIYUwocZoDQ=";
 
   # "npm run build" is webpack --mode production.
   npmBuildScript = "build";
