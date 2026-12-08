@@ -2,7 +2,6 @@
 import logging
 import os
 
-import pytz
 from core.settings.contrib import STOP_WORDS
 from django.conf.global_settings import MEDIA_ROOT
 from django.contrib.auth.models import User
@@ -18,7 +17,6 @@ from unidecode import unidecode
 __author__ = "rischan"
 
 logger = logging.getLogger(__name__)
-utc = pytz.UTC
 
 
 def active_sustaining_membership(user, project):
