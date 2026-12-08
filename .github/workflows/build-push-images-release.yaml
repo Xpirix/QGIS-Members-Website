@@ -6,8 +6,7 @@ on:
         description: 'Git tag to use'
   push:
     tags:
-      - '*.*.*.'
-      - 'v*.*.*.'
+      - '*'
 jobs:
   docker-builder-run-on-tag:
     runs-on: ubuntu-latest
